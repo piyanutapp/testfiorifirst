@@ -1,0 +1,13 @@
+_schema-version: "3.2"
+ID: testfiorifirst
+version: 0.0.1
+provider: SAP
+parameters:
+  deploy_mode: b1-webclient
+modules:
+ - name: testfiorifirst-app
+   type: single-page-app
+   path: dist                # <-- ใช้ dist folder ที่ build ไว้แล้ว
+   parameters:
+      disk-quota: 50M
+      memory: 50M

@@ -1,0 +1,243 @@
+<mvc:View controllerName="testfiorifirst.controller.VATManagementReport"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:table="sap.ui.table">
+
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox id="mainVBox" class="sapUiSmallMargin">
+                <Panel id="filterPanel" headerText="Filters" expandable="false">
+                    <content>
+                        <VBox id="filterVBox">
+                            <!-- Row 1: Tax Date, Posting Date, BP Code, VAT Group -->
+                            <HBox id="filterRow1" alignItems="Start" justifyContent="SpaceBetween">
+                                <HBox id="datesLeftHBox" alignItems="Start">
+                                    <VBox id="taxDateBox" width="auto">
+                                        <Label id="taxDateFromLabel" text="Tax Date from:" />
+                                        <DatePicker id="taxDateFrom" width="140px"/>
+                                    </VBox>
+                                    <VBox id="taxDateToBox" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="taxDateToLabel" text="To" />
+                                        <DatePicker id="taxDateTo" width="140px"/>
+                                    </VBox>
+                                    <VBox id="postingDateBox" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="postingFromLabel" text="Posting Date from:" />
+                                        <DatePicker id="postingFrom" width="140px"/>
+                                    </VBox>
+                                    <VBox id="postingDateToBox" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="postingToLabel" text="To" />
+                                        <DatePicker id="postingTo" width="140px"/>
+                                    </VBox>
+                                </HBox>
+                                <HBox id="rightFirstRowHBox" alignItems="Start">
+                                    <VBox id="bpFromVBox" width="auto">
+                                        <Label id="bpFromLabel" text="BP Code from:" />
+                                        <Input id="bpFrom" width="120px"/>
+                                    </VBox>
+                                    <VBox id="bpToVBox" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="bpToLabel" text="To" />
+                                        <Input id="bpTo" width="120px"/>
+                                    </VBox>
+                                    <VBox id="vatGroupBoxRow1" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="vatGroupLabelRow1" text="VAT Group:" />
+                                        <Input id="vatGroupRow1" width="140px"/>
+                                    </VBox>
+                                </HBox>
+                            </HBox>
+
+                            <!-- Row 2: Month, Year, Branch, Status, Load -->
+                            <HBox id="filterRow2" alignItems="Start" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+                                <HBox id="leftRow2HBox" alignItems="Start">
+                                    <VBox id="monthBoxRow2" width="auto">
+                                        <Label id="monthLabelRow2" text="Month:" />
+                                        <Select id="monthSelectRow2" width="100px">
+                                            <items>
+                                                <core:Item id="monthJan" key="1" text="Jan"/>
+                                                <core:Item id="monthFeb" key="2" text="Feb"/>
+                                                <core:Item id="monthMar" key="3" text="Mar"/>
+                                                <core:Item id="monthApr" key="4" text="Apr"/>
+                                                <core:Item id="monthMay" key="5" text="May"/>
+                                                <core:Item id="monthJun" key="6" text="Jun"/>
+                                                <core:Item id="monthJul" key="7" text="Jul"/>
+                                                <core:Item id="monthAug" key="8" text="Aug"/>
+                                                <core:Item id="monthSep" key="9" text="Sep"/>
+                                                <core:Item id="monthOct" key="10" text="Oct"/>
+                                                <core:Item id="monthNov" key="11" text="Nov"/>
+                                                <core:Item id="monthDec" key="12" text="Dec"/>
+                                            </items>
+                                        </Select>
+                                    </VBox>
+                                    <VBox id="yearBoxRow2" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="yearLabelRow2" text="Year:" />
+                                        <Input id="yearInputRow2" width="80px"/>
+                                    </VBox>
+                                </HBox>
+                                <HBox id="rightRow2HBox" alignItems="Start">
+                                    <VBox id="branchBoxRow2" width="auto">
+                                        <Label id="branchLabelRow2" text="Branch" />
+                                        <Select id="branchSelectRow2" width="100px">
+                                            <items>
+                                                <core:Item id="branchAll" key="ALL" text="ALL"/>
+                                                <core:Item id="branchBr1" key="BR1" text="BR1"/>
+                                            </items>
+                                        </Select>
+                                    </VBox>
+                                    <VBox id="statusBoxRow2" width="auto" class="sapUiSmallMarginStart">
+                                        <Label id="statusLabelRow2" text="Status:" />
+                                        <Select id="statusSelectRow2" width="100px">
+                                            <items>
+                                                <core:Item id="statusNew" key="New" text="New"/>
+                                                <core:Item id="statusPosted" key="Posted" text="Posted"/>
+                                            </items>
+                                        </Select>
+                                    </VBox>
+                                    <Button id="loadBtnRow2" text="Load" type="Emphasized" press="onLoad" class="sapUiSmallMarginStart sapUiSmallMarginTop"/>
+                                </HBox>
+                            </HBox>
+
+                            <!-- Row 3: Report Type, Checkboxes -->
+                            <HBox id="filterRow3" alignItems="Center" class="sapUiSmallMarginTop">
+                                <RadioButtonGroup id="reportType" selectedIndex="0">
+                                    <RadioButton id="purchaseReport" text="Purchase VAT Report"/>
+                                    <RadioButton id="saleReport" text="Sale VAT Report"/>
+                                </RadioButtonGroup>
+                                <CheckBox id="averageCheckBox" text="Average VAT Report" class="sapUiSmallMarginStart"/>
+                                <CheckBox id="overdueCheckBox" text="Overdue" class="sapUiSmallMarginStart"/>
+                                <CheckBox id="undueCheckBox" text="Undue" class="sapUiSmallMarginStart"/>
+                                <CheckBox id="submitCheckBox" text="Submit" class="sapUiSmallMarginStart"/>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <Panel id="resultsPanel" headerText="Results" expandable="false" class="sapUiSmallMarginTop">
+                    <content>
+                        <table:Table id="vatTable" 
+                            rows="{/items}" 
+                            selectionMode="None"
+                            visibleRowCount="10"
+                            enableSelectAll="false">
+                            <table:columns>
+                                <table:Column id="col0" width="50px" hAlign="Center">
+                                    <Label id="colLabel0" text=""/>
+                                    <table:template>
+                                        <CheckBox id="selectCheckBox" selected="{selected}" select="onRowSelect"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col1" width="80px">
+                                    <Label id="colLabel1" text="Status"/>
+                                    <table:template>
+                                        <Text id="statusText" text="{status}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col2" width="120px">
+                                    <Label id="colLabel2" text="Origin"/>
+                                    <table:template>
+                                        <Text id="originText" text="{origin}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col3" width="100px">
+                                    <Label id="colLabel3" text="Doc No."/>
+                                    <table:template>
+                                        <Text id="docNoText" text="{docNo}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col4" width="80px">
+                                    <Label id="colLabel4" text="Trans No"/>
+                                    <table:template>
+                                        <Text id="transNoText" text="{trNo}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col5" width="100px">
+                                    <Label id="colLabel5" text="Tax Date"/>
+                                    <table:template>
+                                        <Text id="taxDateText" text="{taxDate}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col6" width="100px">
+                                    <Label id="colLabel6" text="Posting Date"/>
+                                    <table:template>
+                                        <Text id="postingDateText" text="{postingDate}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col7" width="80px">
+                                    <Label id="colLabel7" text="BP Code"/>
+                                    <table:template>
+                                        <Text id="bpCodeText" text="{cardCode}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col8" width="200px">
+                                    <Label id="colLabel8" text="BP Name"/>
+                                    <table:template>
+                                        <Text id="bpNameText" text="{cardName}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col9" width="120px" hAlign="End">
+                                    <Label id="colLabel9" text="Doc Amount"/>
+                                    <table:template>
+                                        <Text id="docAmtText" text="{
+                                            path: 'docAmt',
+                                            type: 'sap.ui.model.type.Float',
+                                            formatOptions: { decimals: 2, groupingEnabled: true }
+                                        }"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col10" width="120px" hAlign="End">
+                                    <Label id="colLabel10" text="VAT Amount"/>
+                                    <table:template>
+                                        <Text id="vatAmtText" text="{
+                                            path: 'vatAmt',
+                                            type: 'sap.ui.model.type.Float',
+                                            formatOptions: { decimals: 2, groupingEnabled: true }
+                                        }"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col11" width="100px">
+                                    <Label id="colLabel11" text="BP Tax ID"/>
+                                    <table:template>
+                                        <Text id="bpTaxIdText" text="{bpTaxId}"/>
+                                    </table:template>
+                                </table:Column>
+                                <table:Column id="col12" width="60px" hAlign="Center">
+                                    <Label id="colLabel12" text="Edit"/>
+                                    <table:template>
+                                        <Button id="editBtn" icon="sap-icon://edit" type="Transparent" press="onEditRow"/>
+                                    </table:template>
+                                </table:Column>
+                            </table:columns>
+                        </table:Table>
+                    </content>
+                </Panel>
+
+                <HBox id="summaryHBox" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+                    <HBox id="totalDocHBox" alignItems="Center">
+                        <Label id="totalDocLabel" text="Total Doc Amount:"/>
+                        <Input id="totalDocAmountInput" value="{/summary/totalDocAmount}" editable="false" width="140px" class="sapUiSmallMarginStart"/>
+                        <Label id="docClaimLabel" text="Doc Claim:" class="sapUiSmallMarginStart"/>
+                        <Input id="docClaimInput" value="{/summary/docClaim}" editable="false" width="140px" class="sapUiSmallMarginStart"/>
+                    </HBox>
+                    <HBox id="actionTopHBox" alignItems="Center">
+                        <Button id="selectAllBtn" text="Select All" press="onSelectAll"/>
+                        <Button id="deselectAllBtn" text="DeSelect All" press="onDeselectAll" class="sapUiSmallMarginStart"/>
+                    </HBox>
+                </HBox>
+
+                <HBox id="summaryHBox2" justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+                    <HBox id="totalVatHBox" alignItems="Center">
+                        <Label id="totalVatLabel" text="Total VAT Amount:"/>
+                        <Input id="totalVatAmountInput" value="{/summary/totalVatAmount}" editable="false" width="140px" class="sapUiSmallMarginStart"/>
+                        <Label id="vatClaimLabel" text="VAT Claim:" class="sapUiSmallMarginStart"/>
+                        <Input id="vatClaimInput" value="{/summary/vatClaim}" editable="false" width="140px" class="sapUiSmallMarginStart"/>
+                    </HBox>
+                    <HBox id="actionBottomHBox" alignItems="Center">
+                        <Button id="printBtn" text="Print" type="Emphasized" press="onPrint"/>
+                        <Button id="previewBtn" text="Preview" press="onPreview" class="sapUiSmallMarginStart"/>
+                        <Button id="cancelBtn" text="Cancel" class="sapUiSmallMarginStart"/>
+                        <Button id="resubmitBtn" text="Resubmit" class="sapUiSmallMarginStart"/>
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

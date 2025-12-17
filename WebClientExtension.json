@@ -1,0 +1,10 @@
+{
+  "tiles": [
+    {
+      "text": "My Fiori App",
+      "subtitle": "Test App",
+      "icon": "sap-icon://nutrition-activity",
+      "size": "1x1"
+    }
+  ]
+}
